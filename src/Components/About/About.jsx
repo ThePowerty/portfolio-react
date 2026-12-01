@@ -7,12 +7,12 @@ export const About = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="about" className="about section">
-      <div className="about-image">
+    <section id="about" className="about section" tabIndex={-1}>
+      <div className="about-image" data-section-intro>
         <img src={profileImg} alt="Williams Infanzón" />
         <span>{t("about.location")}</span>
       </div>
-      <div className="about-copy">
+      <div className="about-copy" data-section-intro>
         <p className="section-kicker">{t("about.kicker")}</p>
         <h2>{t("about.title")}</h2>
         <p>

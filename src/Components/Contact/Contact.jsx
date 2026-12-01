@@ -7,9 +7,9 @@ export const Contact = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="contact" className="contact section">
+    <section id="contact" className="contact section" tabIndex={-1}>
       <div className="contact-section">
-        <div className="contact-left">
+        <div className="contact-left" data-section-intro>
           <p className="section-kicker">{t("contact.kicker")}</p>
           <h2>{t("contact.title")}</h2>
           <p>

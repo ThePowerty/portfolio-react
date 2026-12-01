@@ -80,8 +80,8 @@ export const Projects = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="projects" className="projects section" aria-labelledby="projects-title">
-      <h2 id="projects-title" className="section-title">{t("projects.title")}</h2>
+    <section id="projects" className="projects section" aria-labelledby="projects-title" tabIndex={-1}>
+      <h2 id="projects-title" className="section-title" data-section-intro>{t("projects.title")}</h2>
 
       <div className="featured-projects">
         {featuredProjects.map((project) => (

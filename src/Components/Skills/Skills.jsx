@@ -21,8 +21,8 @@ export const Skills = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="skills" className="skills section">
-      <div className="section-heading">
+    <section id="skills" className="skills section" tabIndex={-1}>
+      <div className="section-heading" data-section-intro>
         <div>
           <h2 className="section-title">{t("skills.title")}</h2>
         </div>

@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { getPageLanguage } from "../../i18n";
+import { enableSectionMotion } from "./sectionMotion";
 import {
   About,
   Hero,
@@ -13,15 +14,21 @@ import {
 
 export const Home = () => {
   const { t, i18n } = useTranslation();
+  const mainRef = useRef(null);
+  const transitionRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const targetId = window.location.hash.slice(1);
-
-    if (targetId && !targetId.startsWith("/")) {
-      requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
+      if (targetId && !targetId.startsWith("/")) {
         document.getElementById(targetId)?.scrollIntoView({ block: "start" });
-      });
-    }
+      }
+    });
+    const disableMotion = enableSectionMotion(mainRef.current, transitionRef.current);
+    return () => {
+      cancelAnimationFrame(frame);
+      disableMotion();
+    };
   }, []);
 
   useEffect(() => {
@@ -46,12 +53,13 @@ export const Home = () => {
         {t("nav.skip")}
       </a>
       <NavBar />
-      <main id="main-content">
+      <main id="main-content" ref={mainRef} tabIndex={-1}>
         <Hero />
         <Projects />
         <Skills />
         <About />
         <Contact />
+        <div className="section-transition" ref={transitionRef} aria-hidden="true" />
       </main>
       <Footer />
     </>

@@ -8,8 +8,8 @@ export const Hero = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="hero" className="hero">
-      <div className="hero-grid page-shell">
+    <section id="hero" className="hero" tabIndex={-1}>
+      <div className="hero-grid page-shell" data-section-intro>
         <div className="hero-copy">
           <p className="hero-eyebrow">{t("hero.location")}</p>
           <h1>
