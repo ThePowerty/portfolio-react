@@ -3,18 +3,20 @@ import "./ContactForm.css";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FieldErrors, SubmitHandler, useForm } from "react-hook-form";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { InputField } from "../Components/InputField";
 import { TextAreaField } from "../Components";
 
 const schema = z.object({
-  name: z.string().min(1, "El nombre es obligatorio"),
-  email: z.string().email("Correo inválido").min(1, "El correo es obligatorio"),
-  message: z.string().min(1, "El mensaje es obligatorio"),
+  name: z.string().min(1, "form.nameRequired"),
+  email: z.string().min(1, "form.emailRequired").email("form.emailInvalid"),
+  message: z.string().min(1, "form.messageRequired"),
 });
 
 type FormValues = z.infer<typeof schema>;
 
 export const ContactForm = () => {
+  const { t } = useTranslation();
   const {
     control,
     handleSubmit,
@@ -25,17 +27,14 @@ export const ContactForm = () => {
     resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", message: "" },
   });
-  const [result, setResult] = useState<{ tone: "success" | "error"; message: string } | null>(null);
+  const [result, setResult] = useState<"unavailable" | "success" | "failure" | null>(null);
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setResult(null);
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
     if (!accessKey) {
-      setResult({
-        tone: "error",
-        message: "El formulario no está disponible ahora. Escríbeme directamente por email.",
-      });
+      setResult("unavailable");
       return;
     }
 
@@ -59,12 +58,9 @@ export const ContactForm = () => {
       }
 
       reset();
-      setResult({ tone: "success", message: "Mensaje enviado. Te responderé lo antes posible." });
+      setResult("success");
     } catch {
-      setResult({
-        tone: "error",
-        message: "No se pudo enviar el mensaje. Puedes escribirme directamente por email.",
-      });
+      setResult("failure");
     }
   };
 
@@ -79,34 +75,38 @@ export const ContactForm = () => {
         <InputField
           name="name"
           control={control}
-          label="Nombre"
-          placeholder="Tu nombre"
+          label={t("form.name")}
+          placeholder={t("form.namePlaceholder")}
           autoComplete="name"
-          error={errors.name}
+          errorMessage={errors.name?.message && t(errors.name.message)}
         />
         <InputField
           name="email"
           control={control}
-          label="Email"
+          label={t("form.email")}
           type="email"
-          placeholder="tu@email.com"
+          placeholder={t("form.emailPlaceholder")}
           autoComplete="email"
-          error={errors.email}
+          errorMessage={errors.email?.message && t(errors.email.message)}
         />
         <TextAreaField
           name="message"
           control={control}
-          label="¿En qué puedo ayudarte?"
-          placeholder="Cuéntame brevemente el contexto, el equipo o el proyecto."
+          label={t("form.message")}
+          placeholder={t("form.messagePlaceholder")}
           rows={6}
-          error={errors.message}
+          errorMessage={errors.message?.message && t(errors.message.message)}
         />
         <button className="contact-submit button button-primary" type="submit" disabled={isSubmitting}>
-          <span>{isSubmitting ? "Enviando…" : "Enviar mensaje"}</span>
+          <span>{t(isSubmitting ? "form.sending" : "form.send")}</span>
           <span aria-hidden="true">{isSubmitting ? "·" : "↗"}</span>
         </button>
         <div className="form-status" aria-live="polite" aria-atomic="true">
-          {result && <p className={`form-status-${result.tone}`}>{result.message}</p>}
+          {result && (
+            <p className={result === "success" ? "form-status-success" : "form-status-error"}>
+              {t(`form.${result}`)}
+            </p>
+          )}
         </div>
       </form>
     </div>

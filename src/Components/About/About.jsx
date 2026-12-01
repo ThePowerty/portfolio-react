@@ -1,22 +1,25 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import "./About.css";
 import profileImg from "../../assets/photo_cv.jpg";
 
 export const About = () => {
+  const { t } = useTranslation();
+
   return (
     <section id="about" className="about section">
       <div className="about-image">
         <img src={profileImg} alt="Williams Infanzón" />
-        <span>Madrid, España</span>
+        <span>{t("about.location")}</span>
       </div>
       <div className="about-copy">
-        <p className="section-kicker">Perfil</p>
-        <h2>Cómo trabajo</h2>
+        <p className="section-kicker">{t("about.kicker")}</p>
+        <h2>{t("about.title")}</h2>
         <p>
-          Empiezo por las reglas de negocio y los permisos de cada operación. A partir de ahí defino el contrato de la API y el modelo de datos, y documento las decisiones que ayudan a mantener el código.
+          {t("about.approach")}
         </p>
         <p>
-          También trabajo en la interfaz para comprobar el flujo completo, desde la petición en React hasta la respuesta de la API. Busco posiciones de nivel intermedio en backend Java o full-stack con foco en backend.
+          {t("about.goals")}
         </p>
         <div className="about-links">
           <a href="https://es.linkedin.com/in/williams-infanzón" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>

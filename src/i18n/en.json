@@ -1,0 +1,111 @@
+{
+  "page": {
+    "title": "Williams Infanzón Fernández — Backend & Full-Stack",
+    "description": "Portfolio of Williams Infanzón Fernández, a backend and full-stack developer working with Java, Spring Boot, PostgreSQL and React."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Main navigation",
+    "home": "Go to homepage",
+    "brandAlt": "Williams Infanzón Fernández, software developer",
+    "brandRole": "Software developer",
+    "open": "Open menu",
+    "close": "Close menu",
+    "projects": "Projects",
+    "skills": "Skills",
+    "about": "About",
+    "contact": "Contact",
+    "resume": "View CV",
+    "switchLanguage": "Switch to Spanish"
+  },
+  "hero": {
+    "location": "Madrid · Remote",
+    "role": "Backend and full-stack developer",
+    "summary": "I design APIs and business logic with Java and Spring Boot. I integrate React and PostgreSQL to deliver features end to end.",
+    "projects": "View projects",
+    "resume": "Download CV",
+    "portrait": "Portrait of Williams Infanzón Fernández"
+  },
+  "about": {
+    "location": "Madrid, Spain",
+    "kicker": "About",
+    "title": "How I work",
+    "approach": "I start with the business rules and permissions for each operation. From there, I define the API contract and data model and document the decisions that make the code easier to maintain.",
+    "goals": "I also work on the frontend to verify the full flow, from the request in React to the API response. I’m looking for mid-level Java backend or backend-focused full-stack roles."
+  },
+  "skills": {
+    "title": "Technical skills",
+    "apis": {
+      "title": "APIs and security",
+      "description": "I design HTTP contracts, validate inputs and keep authentication separate from business rules."
+    },
+    "data": {
+      "title": "Persistence and local development",
+      "description": "I model relational data, version schema changes and set up reproducible environments."
+    },
+    "frontend": {
+      "title": "Frontend integration",
+      "description": "I integrate APIs into React interfaces and adapt navigation and layouts to different screen sizes."
+    }
+  },
+  "projects": {
+    "title": "Featured projects",
+    "other": "Other projects",
+    "all": "Explore all repositories",
+    "demo": "Open demo",
+    "demoLabel": "Open the {{title}} demo",
+    "repo": "View repository",
+    "repoLabel": "View the {{title}} repository",
+    "technical": "Backend documentation",
+    "stackLabel": "Technologies used in {{title}}",
+    "yomio": {
+      "type": "Full-stack platform",
+      "summary": "A platform for discovering anime, movies, manga and manhwa and tracking your progress.",
+      "detail": "The Spring Boot API separates the catalog, community and personal progress. Spring Security identifies each user and limits access to private data to its owner.",
+      "blueprint": "Architecture",
+      "flow": "Catalog · progress · community"
+    },
+    "devkit": {
+      "type": "Developer tools",
+      "summary": "Fourteen browser-based utilities for JSON, text, networking and cryptography. All input is processed on the device."
+    },
+    "schemaflow": {
+      "type": "Database design",
+      "summary": "A visual editor for modeling PostgreSQL schemas with entity–relationship diagrams, saving projects in the browser and exporting DDL."
+    },
+    "springAuth": {
+      "summary": "A starting point for APIs with JWT authentication and role-based authorization."
+    },
+    "websocketChat": {
+      "title": "WebSocket Chat",
+      "summary": "Real-time messaging with Node.js, Express and WebSocket."
+    },
+    "pokedex": {
+      "title": "Interactive Pokédex",
+      "summary": "Search and filtering in React with data from PokéAPI."
+    }
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let’s talk about your team or project",
+    "summary": "I’m open to joining backend or full-stack teams. If you have a role or collaboration in mind, tell me what you’re building.",
+    "availability": "Madrid · Available for remote work"
+  },
+  "form": {
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "message": "How can I help?",
+    "messagePlaceholder": "Tell me a little about the role, the team or the project.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "messageRequired": "Message is required",
+    "unavailable": "The form is currently unavailable. Please email me directly.",
+    "success": "Message sent. I’ll get back to you as soon as I can.",
+    "failure": "I couldn’t send your message. You can email me directly."
+  }
+}

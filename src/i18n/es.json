@@ -1,0 +1,111 @@
+{
+  "page": {
+    "title": "Williams Infanzón Fernández — Backend y full-stack",
+    "description": "Portfolio de Williams Infanzón Fernández, desarrollador backend y full-stack con Java, Spring Boot, PostgreSQL y React."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "label": "Navegación principal",
+    "home": "Ir al inicio",
+    "brandAlt": "Williams Infanzón Fernández, desarrollador de software",
+    "brandRole": "Desarrollador de software",
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "projects": "Proyectos",
+    "skills": "Capacidades",
+    "about": "Perfil",
+    "contact": "Contacto",
+    "resume": "Ver CV",
+    "switchLanguage": "Cambiar a inglés"
+  },
+  "hero": {
+    "location": "Madrid · Remoto",
+    "role": "Desarrollador backend y full-stack",
+    "summary": "Diseño APIs y lógica de negocio con Java y Spring Boot. Integro React y PostgreSQL para llevar funcionalidades de extremo a extremo.",
+    "projects": "Ver proyectos",
+    "resume": "Descargar CV",
+    "portrait": "Retrato de Williams Infanzón Fernández"
+  },
+  "about": {
+    "location": "Madrid, España",
+    "kicker": "Perfil",
+    "title": "Cómo trabajo",
+    "approach": "Empiezo por las reglas de negocio y los permisos de cada operación. A partir de ahí defino el contrato de la API y el modelo de datos, y documento las decisiones que ayudan a mantener el código.",
+    "goals": "También trabajo en la interfaz para comprobar el flujo completo, desde la petición en React hasta la respuesta de la API. Busco posiciones de nivel intermedio en backend Java o full-stack con foco en backend."
+  },
+  "skills": {
+    "title": "Capacidades técnicas",
+    "apis": {
+      "title": "APIs y seguridad",
+      "description": "Diseño contratos HTTP, valido entradas y separo la autenticación de las reglas de negocio."
+    },
+    "data": {
+      "title": "Persistencia y entorno local",
+      "description": "Modelo datos relacionales, versiono cambios de esquema y preparo entornos reproducibles."
+    },
+    "frontend": {
+      "title": "Integración frontend",
+      "description": "Integro APIs en interfaces React y adapto la navegación y la presentación al tamaño de pantalla."
+    }
+  },
+  "projects": {
+    "title": "Proyectos destacados",
+    "other": "Otros proyectos",
+    "all": "Explorar todos los repositorios",
+    "demo": "Abrir demo",
+    "demoLabel": "Abrir demo de {{title}}",
+    "repo": "Ver repositorio",
+    "repoLabel": "Ver repositorio de {{title}}",
+    "technical": "Documentación del backend",
+    "stackLabel": "Tecnologías de {{title}}",
+    "yomio": {
+      "type": "Plataforma full-stack",
+      "summary": "Plataforma para descubrir anime, películas, manga y manhwa y registrar el progreso de cada usuario.",
+      "detail": "La API de Spring Boot separa catálogo, comunidad y progreso personal. Spring Security identifica al usuario y limita las consultas privadas a su propietario.",
+      "blueprint": "Arquitectura",
+      "flow": "Catálogo · progreso · comunidad"
+    },
+    "devkit": {
+      "type": "Herramientas de desarrollo",
+      "summary": "Catorce utilidades para trabajar con JSON, texto, redes y criptografía desde el navegador. El procesamiento de las entradas se realiza en el dispositivo."
+    },
+    "schemaflow": {
+      "type": "Diseño de bases de datos",
+      "summary": "Editor visual para modelar esquemas de PostgreSQL con diagramas entidad–relación, guardar proyectos en el navegador y exportar el DDL."
+    },
+    "springAuth": {
+      "summary": "Base para APIs con autenticación JWT y autorización por roles."
+    },
+    "websocketChat": {
+      "title": "Chat WebSocket",
+      "summary": "Mensajería en tiempo real con Node.js, Express y WebSocket."
+    },
+    "pokedex": {
+      "title": "Pokédex interactiva",
+      "summary": "Búsqueda y filtros en React con datos de PokéAPI."
+    }
+  },
+  "contact": {
+    "kicker": "Contacto",
+    "title": "Hablemos de tu equipo o proyecto",
+    "summary": "Estoy abierto a incorporarme a equipos backend o full-stack. Si tienes una posición o una colaboración en mente, cuéntame qué estáis construyendo.",
+    "availability": "Madrid · disponibilidad remota"
+  },
+  "form": {
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "email": "Email",
+    "emailPlaceholder": "tu@email.com",
+    "message": "¿En qué puedo ayudarte?",
+    "messagePlaceholder": "Cuéntame brevemente el contexto, el equipo o el proyecto.",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "nameRequired": "El nombre es obligatorio",
+    "emailRequired": "El correo es obligatorio",
+    "emailInvalid": "Correo inválido",
+    "messageRequired": "El mensaje es obligatorio",
+    "unavailable": "El formulario no está disponible ahora. Escríbeme directamente por email.",
+    "success": "Mensaje enviado. Te responderé lo antes posible.",
+    "failure": "No se pudo enviar el mensaje. Puedes escribirme directamente por email."
+  }
+}

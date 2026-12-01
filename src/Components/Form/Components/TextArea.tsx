@@ -1,5 +1,5 @@
 import React from "react";
-import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 import './Components.css'
 
 interface Props<T extends FieldValues> {
@@ -8,10 +8,10 @@ interface Props<T extends FieldValues> {
   label: string;
   placeholder: string;
   rows?: number;
-  error?: FieldError;
+  errorMessage?: string;
 }
 
-export const TextAreaField = <T extends FieldValues,>({ name, control, label, placeholder, rows, error }: Props<T>) => {
+export const TextAreaField = <T extends FieldValues,>({ name, control, label, placeholder, rows, errorMessage }: Props<T>) => {
   const errorId = `${String(name)}-error`;
 
   return (
@@ -23,16 +23,16 @@ export const TextAreaField = <T extends FieldValues,>({ name, control, label, pl
         render={({ field }) => (
           <textarea
             id={String(name)}
-            className={`form-control ${error ? "is-invalid" : ""}`}
+            className={`form-control ${errorMessage ? "is-invalid" : ""}`}
             placeholder={placeholder}
             rows={rows}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? errorId : undefined}
+            aria-invalid={Boolean(errorMessage)}
+            aria-describedby={errorMessage ? errorId : undefined}
             {...field}
           />
         )}
       />
-      {error && <p className="text-danger" id={errorId} role="alert">{error.message}</p>}
+      {errorMessage && <p className="text-danger" id={errorId} role="alert">{errorMessage}</p>}
     </div>
   );
 };

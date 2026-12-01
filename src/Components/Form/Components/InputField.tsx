@@ -1,4 +1,4 @@
-import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 import "./Components.css";
 import React from "react";
 
@@ -9,7 +9,7 @@ interface Props<T extends FieldValues> {
   placeholder: string;
   type?: React.HTMLInputTypeAttribute;
   autoComplete?: string;
-  error?: FieldError;
+  errorMessage?: string;
 }
 
 export const InputField = <T extends FieldValues,>({
@@ -19,7 +19,7 @@ export const InputField = <T extends FieldValues,>({
   type = "text",
   placeholder,
   autoComplete,
-  error,
+  errorMessage,
 }: Props<T>) => {
   const errorId = `${String(name)}-error`;
 
@@ -35,14 +35,14 @@ export const InputField = <T extends FieldValues,>({
             type={type}
             placeholder={placeholder}
             autoComplete={autoComplete}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? errorId : undefined}
-            className={`form-control ${error ? "is-invalid" : ""}`}
+            aria-invalid={Boolean(errorMessage)}
+            aria-describedby={errorMessage ? errorId : undefined}
+            className={`form-control ${errorMessage ? "is-invalid" : ""}`}
             {...field}
           />
         )}
       />
-      {error && <p className="text-danger" id={errorId} role="alert">{error.message}</p>}
+      {errorMessage && <p className="text-danger" id={errorId} role="alert">{errorMessage}</p>}
     </div>
   );
 };

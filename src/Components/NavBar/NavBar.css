@@ -11,7 +11,7 @@
   display: flex;
   min-height: 4.75rem;
   align-items: center;
-  justify-content: space-between;
+  gap: 1.25rem;
 }
 
 .brand {
@@ -21,8 +21,28 @@
 }
 
 .brand-logo {
+  position: relative;
+  display: block;
   width: clamp(12rem, 22vw, 16.5rem);
+  container-type: inline-size;
+}
+
+.brand-logo img {
+  width: 100%;
   height: auto;
+}
+
+.brand-logo-localized {
+  clip-path: polygon(0 0, 100% 0, 100% 49%, 22% 49%, 22% 100%, 0 100%);
+}
+
+.brand-tagline {
+  position: absolute;
+  inset: 55% auto auto 22.6%;
+  color: var(--color-text-muted);
+  font-size: 3.25cqi;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .nav-panel,
@@ -33,6 +53,7 @@
 
 .nav-panel {
   gap: 2rem;
+  margin-inline-start: auto;
 }
 
 .nav-menu {
@@ -59,14 +80,29 @@
   font-family: var(--font-mono);
 }
 
-.menu-toggle {
-  display: none;
+.menu-toggle,
+.language-toggle {
   width: 2.8rem;
   height: 2.8rem;
+  flex: none;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   cursor: pointer;
+}
+
+.language-toggle {
+  color: var(--color-accent-soft);
+  font: 500 0.86rem var(--font-mono);
+  transition: border-color 160ms ease;
+}
+
+.language-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.menu-toggle {
+  display: none;
 }
 
 .menu-toggle span {
@@ -95,8 +131,13 @@
     width: clamp(10.5rem, 50vw, 13.5rem);
   }
 
+  .navbar {
+    gap: 0.5rem;
+  }
+
   .menu-toggle {
     display: block;
+    margin-inline-start: auto;
   }
 
   .nav-panel {

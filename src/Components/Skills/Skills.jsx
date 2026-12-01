@@ -1,37 +1,37 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import "./Skills.css";
 
 const capabilityGroups = [
   {
-    title: "APIs y seguridad",
-    description: "Diseño contratos HTTP, valido entradas y separo la autenticación de las reglas de negocio.",
+    id: "apis",
     items: ["Java", "Spring Boot", "Spring Security", "REST", "JWT"],
   },
   {
-    title: "Persistencia y entorno local",
-    description: "Modelo datos relacionales, versiono cambios de esquema y preparo entornos reproducibles.",
+    id: "data",
     items: ["PostgreSQL", "Spring Data JPA", "Flyway", "Docker Compose"],
   },
   {
-    title: "Integración frontend",
-    description: "Integro APIs en interfaces React y adapto la navegación y la presentación al tamaño de pantalla.",
+    id: "frontend",
     items: ["React", "React Router", "Vite", "CSS"],
   },
 ];
 
 export const Skills = () => {
+  const { t } = useTranslation();
+
   return (
     <section id="skills" className="skills section">
       <div className="section-heading">
         <div>
-          <h2 className="section-title">Capacidades técnicas</h2>
+          <h2 className="section-title">{t("skills.title")}</h2>
         </div>
       </div>
       <div className="capability-list">
         {capabilityGroups.map((group) => (
-          <article className="capability" key={group.title}>
-            <h3>{group.title}</h3>
-            <p>{group.description}</p>
+          <article className="capability" key={group.id}>
+            <h3>{t(`skills.${group.id}.title`)}</h3>
+            <p>{t(`skills.${group.id}.description`)}</p>
             <ul>
               {group.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
