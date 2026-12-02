@@ -1,6 +1,8 @@
 import React from "react";
 import "./Footer.css";
 
+const showNxdLabsLink = import.meta.env.VITE_SHOW_NXD_LABS_LINK === "true";
+
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -11,6 +13,11 @@ export const Footer = () => {
           © {currentYear} Williams Infanzón Fernández
         </p>
         <div className="footer-content-right">
+          {showNxdLabsLink && (
+            <a href="https://www.nxdlabs.dev/" target="_blank" rel="noopener noreferrer">
+              NXD Labs <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <a
             href="https://es.linkedin.com/in/williams-infanzón"
             target="_blank"

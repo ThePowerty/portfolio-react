@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.nxdlabs.dev/sitemap.xml
+Sitemap: https://about.nxdlabs.dev/sitemap.xml

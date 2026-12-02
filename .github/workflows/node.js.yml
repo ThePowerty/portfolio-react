@@ -30,4 +30,4 @@ jobs:
       - name: Verify the Pages output
         run: |
           test -f dist/index.html
-          test "$(cat dist/CNAME)" = www.nxdlabs.dev
+          test "$(cat dist/CNAME)" = about.nxdlabs.dev
