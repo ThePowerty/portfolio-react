@@ -5,7 +5,7 @@ import es from "./es.json";
 
 export function getPageLanguage() {
   const url = new URL(window.location.href);
-  return url.searchParams.get("lang") === "en" && url.hash !== "#/resume" ? "en" : "es";
+  return url.searchParams.get("lang") === "en" ? "en" : "es";
 }
 
 i18n.use(initReactI18next).init({

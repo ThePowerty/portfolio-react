@@ -37,6 +37,7 @@ export const Home = () => {
       if (language !== i18n.resolvedLanguage) void i18n.changeLanguage(language);
     };
 
+    syncLanguage();
     window.addEventListener("popstate", syncLanguage);
     return () => window.removeEventListener("popstate", syncLanguage);
   }, [i18n]);

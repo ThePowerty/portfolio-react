@@ -3,6 +3,7 @@ import CV from "../../assets/resume.pdf";
 
 export const Resume = () => {
   useEffect(() => {
+    document.documentElement.lang = "es";
     document.title = "Currículum — Williams Infanzón";
   }, []);
 
