@@ -1,12 +1,15 @@
-# React + Vite
+# Portafolio profesional
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+El portafolio se sirve en [www.nxdlabs.dev](https://www.nxdlabs.dev/).
 
-Currently, two official plugins are available:
+## Desarrollo y validación
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Usa Node 22 y ejecuta `npm ci`. Inicia el servidor de desarrollo con `npm run dev`, o ejecuta `npm run lint`, `npm run build` y `npm run preview` para comprobar la compilación. El visor del currículum se abre en `/#/resume`.
 
-## Expanding the ESLint configuration
+## Despliegue
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+GitHub Pages publica desde la raíz de la rama `gh-pages`, con `www.nxdlabs.dev` como dominio personalizado. GitHub Actions valida y compila el código de `main`.
+
+Desde el commit de `main` que quieras publicar, ejecuta `npm run deploy` con una cuenta de GitHub que tenga permisos de escritura. El script compila y publica `dist`, incluido el `CNAME` copiado desde `public/CNAME`. GitHub Pages despliega al detectar la actualización de `gh-pages`. Para revertir, vuelve a publicar desde el último commit de código que funcionaba con este dominio.
+
+El formulario envía los campos de contacto a Web3Forms cuando el build recibe `VITE_WEB3FORMS_ACCESS_KEY`, la clave de acceso pública del formulario. Configúrala en el entorno de compilación o en `.env.local` según `.env.example`.

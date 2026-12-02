@@ -7,7 +7,7 @@ export const Router = () => {
   return (
     <ModalProvider>
       <HashRouter>
-        <Routes basename="/portfolio-react">
+        <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/resume" element={<Resume />} />
         </Routes>
